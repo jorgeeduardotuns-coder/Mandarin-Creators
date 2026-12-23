@@ -212,8 +212,7 @@ header #dark .luna path{stroke:#ffe08a;fill:#ffe08a;stroke-width:12}
 :root[data-theme="dark"] header.row #dark{background:#ffd45c;border-color:#ffd45c;box-shadow:0 0 16px #ffd45c66}
 header #dark .sol g{stroke:#3a2a00;stroke-width:36}
 /* v16: imprimir solo en escritorio y número de versión */
-#printBtn{display:none}
-@media(hover:hover) and (pointer:fine){#printBtn{display:flex}}
+@media(hover:hover) and (pointer:fine){#share{display:none}}
 .version{position:absolute;top:calc(env(safe-area-inset-top,0px) + 2px);left:6px;z-index:5;font-size:11px;line-height:1;color:#808691;pointer-events:none}
 @media print{.version{display:none}}
 /* v17: versión abajo a la izquierda */
@@ -223,6 +222,7 @@ header #dark .sol g{stroke:#3a2a00;stroke-width:36}
 /* v19: título negro que se mueve al bajar */
 #intro .hero h2{color:#000;transform-origin:left center;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s ease}
 :root[data-theme="dark"] #intro .hero h2{color:#fff}
+.rv.arriba:not(.ve){transform:translateY(-28px)}
 </style>
 </head>
 <body>
@@ -348,7 +348,7 @@ header #dark .sol g{stroke:#3a2a00;stroke-width:36}
 <a class="red" href="https://www.facebook.com/share/19gf1LcYxY/" target="_blank" rel="noopener noreferrer">Piñatas Paco en Facebook</a>
 </div></footer>
 </main>
-<div class="version">Versión 19</div>
+<div class="version">Versión 20</div>
 <div id="printArea" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -906,16 +906,17 @@ function hojaLibre(p,i,j,d){
   x.drawImage(img,-fb.w*d/2,-fb.h*d/2,fb.w*d,fb.h*d);
   return c;
 }
-// la bienvenida aparece poco a poco al bajar
+// la bienvenida se anima al deslizar hacia abajo y hacia arriba
 if('IntersectionObserver'in window){
-  const ojo=new IntersectionObserver(es=>es.forEach((e,i)=>{
-    if(!e.isIntersecting)return;
-    e.target.style.transitionDelay=i*90+'ms';e.target.classList.add('ve');ojo.unobserve(e.target);
-  }),{threshold:.15});
-  document.querySelectorAll('.hero>*,.story>*,#intro>h3,#intro li,.team,#intro>.start').forEach(el=>{
-    el.classList.add('rv');ojo.observe(el);
-    el.addEventListener('transitionend',ev=>{if(ev.target===el&&ev.propertyName==='transform'){el.classList.remove('rv','ve');el.style.transitionDelay=''}});
-  });
+  const ojo=new IntersectionObserver(es=>es.forEach(e=>{
+    const el=e.target;
+    if(e.intersectionRatio>=.1)el.classList.add('ve');
+    else if(!e.isIntersecting){
+      el.classList.toggle('arriba',e.boundingClientRect.top<0);
+      el.classList.remove('ve');
+    }
+  }),{threshold:[0,.1]});
+  document.querySelectorAll('.hero>*,.story>*,#intro>h3,#intro li,.team,#intro>.start').forEach(el=>{el.classList.add('rv');ojo.observe(el)});
 }
 // compartir el PDF para elegir una app de impresión
 let listo=null;
