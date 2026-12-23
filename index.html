@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandarin Creators</title>
 <meta name="claude:search" content="Herramienta para imprimir una imagen con medidas exactas en centímetros. Se elige la imagen, el tamaño, la hoja y el margen, y se descarga un PDF dividido en hojas tipo póster.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#fff;--tx:#1d2b1f;--mu:#566456;--ln:#f4cfa6;--ac:#d95f00;--gr:#23813a;--on:#fff}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -158,6 +158,58 @@ header .ib:focus-visible{outline:2px solid var(--header-focus);outline-offset:3p
   header .logo{width:44px;height:44px}header h1{font-size:1.12rem!important}
   header .ib{width:32px;height:32px;min-width:32px;padding:5px}}
 
+/* v11: interfaz y bienvenida */
+body{background:radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px,var(--bg)}
+:root{--dot:#f1dcc6}:root[data-theme="dark"]{--dot:#232d24}
+section{border-width:1.5px;border-radius:20px;padding:18px;box-shadow:0 10px 30px -22px #7a3a0066}
+h2{font-weight:800;font-size:1.15rem}
+input:not([type=range]):not([type=file]),select{min-height:46px;border-radius:12px;border-width:1.5px}
+ol{background:var(--card);border:1.5px solid var(--ln);border-radius:40px;padding:6px 14px 6px 6px}
+.up{flex-direction:column;min-height:190px;background:transparent;color:var(--tx);border:2.5px dashed var(--ac);border-radius:18px}
+.up svg{width:54px;height:54px;padding:13px;border-radius:50%;background:#d95f00;color:#fff}
+#intro{padding-bottom:8px}
+#intro h2{font-size:clamp(2.1rem,9vw,3.6rem);font-stretch:118%;line-height:1.02;color:var(--tx);margin:14px 0}
+#intro h3{font-size:1.3rem;margin:34px 0 8px;color:var(--gr)}
+#intro p{font-size:1rem;margin:0 0 12px}
+#intro .start{width:100%}
+.poster{position:relative;width:min(250px,72%);margin:26px auto 22px;padding:0 0 30px 30px}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:5px;transform:rotate(-2deg)}
+.sheets i{aspect-ratio:21.6/27.9;border-radius:3px;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20260%27%3E%3Crect%20width%3D%27200%27%20height%3D%27260%27%20fill%3D%27%23fff0d8%27/%3E%3Cellipse%20cx%3D%27100%27%20cy%3D%27148%27%20rx%3D%2782%27%20ry%3D%2760%27%20fill%3D%27%23f57c00%27/%3E%3Cellipse%20cx%3D%2770%27%20cy%3D%27127%27%20rx%3D%2722%27%20ry%3D%2711%27%20fill%3D%27%23ffa336%27%20transform%3D%27rotate%28-22%2070%20127%29%27/%3E%3Cpath%20d%3D%27M84%2093Q100%20103%20116%2093%27%20fill%3D%27none%27%20stroke%3D%27%23c75d00%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M100%2099V80%27%20stroke%3D%27%236b4a1f%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M102%2086Q122%2052%20164%2068Q138%20101%20102%2086%27%20fill%3D%27%2323813a%27/%3E%3C/svg%3E") 0 0/200% 200%;box-shadow:0 6px 14px #0003;border:6px solid #fff}
+.sheets i:nth-child(2){background-position:100% 0}.sheets i:nth-child(3){background-position:0 100%}.sheets i:nth-child(4){background-position:100% 100%}
+.cota{position:absolute;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--gr);border:0 solid var(--gr)}
+.cota span{background:var(--bg);padding:2px 6px;white-space:nowrap}
+.cx{left:30px;right:0;bottom:0;height:16px;border-width:0 2px}.cy{left:0;top:0;bottom:30px;width:16px;border-width:2px 0}
+.cx::before,.cy::before{content:"";position:absolute;background:var(--gr)}
+.cx::before{left:0;right:0;top:7px;height:2px}.cy::before{top:0;bottom:0;left:7px;width:2px}
+.cx span,.cy span{position:relative}.cy span{transform:rotate(-90deg)}
+#intro ul{list-style:none;padding:0;margin:0}
+#intro li{display:block;padding:12px 0;border-top:1.5px solid var(--ln);color:var(--mu)}
+#intro li b{display:block;width:auto;height:auto;background:none;border:0;place-items:initial;color:var(--tx)}
+#intro .team{margin:30px 0 16px;padding:18px;border-radius:20px;background:#1f6f34;color:#fff;font-size:1.05rem}
+.link{background:none;border:0;color:var(--gr);text-decoration:underline;margin:0 auto 8px;width:auto}
+body.en-intro #help,body.en-intro .link{display:none}
+@media(min-width:800px){
+#intro .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+#intro .hero .poster{width:300px}
+#intro ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+#intro .story{max-width:42rem}}
+/* v12: animaciones suaves */
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#s1:not([hidden]),#s2:not([hidden]),#s3:not([hidden]),.tip:not([hidden]){animation:entra .9s cubic-bezier(.22,.61,.36,1) both}
+button,.up,.red{transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,filter .45s ease}
+button:not(:disabled):active,.up:active,.red:active{transform:scale(.98)}
+.ti{animation:gira 1s cubic-bezier(.22,.61,.36,1)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.rv.ve{opacity:1;transform:none}
+.poster .sheets{animation:flota 7s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-7px) rotate(-.5deg)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.poster .sheets{animation:none}}
+/* v14: botón de modo claro/oscuro visible */
+header.row #dark{width:46px;height:46px;min-width:46px;padding:9px;background:#172033;border:2px solid #172033;box-shadow:0 4px 12px #17203340}
+header #dark .ti{width:24px;height:24px}
+header #dark .luna path{stroke:#ffe08a;fill:#ffe08a;stroke-width:12}
+:root[data-theme="dark"] header.row #dark{background:#ffd45c;border-color:#ffd45c;box-shadow:0 0 16px #ffd45c66}
+header #dark .sol g{stroke:#3a2a00;stroke-width:36}
 </style>
 </head>
 <body>
@@ -187,6 +239,31 @@ header .ib:focus-visible{outline:2px solid var(--header-focus);outline-offset:3p
   </g>
 </svg></button>
 <button class="ib" id="help" aria-label="Ayuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.200-1.500 2.400M12 18v.100"/></svg></button></header>
+<div id="intro">
+<div class="hero"><div>
+<h2>Tu póster, con la medida exacta.</h2>
+<p>Convierte una imagen en un PDF dividido en hojas, listo para imprimir y armar. Sin pagos.</p>
+</div>
+<div class="poster" aria-hidden="true"><div class="sheets"><i></i><i></i><i></i><i></i></div><div class="cota cy"><span>55.9 cm</span></div><div class="cota cx"><span>43.2 cm</span></div></div></div>
+<div class="story">
+<h3>Cómo surgió</h3>
+<p>Esta aplicación nació para cubrir la necesidad de personas que hacen PDF de imágenes tipo póster con medidas exactas.</p>
+<p>Muchas veces se la pasan de página en página: unas son de pago y otras no dejan poner una medida exacta. No encontramos una que nos ayudara, así que la creamos.</p>
+<p>Y lo que nos sirve a nosotros también puede servirle a muchas personas más.</p>
+</div>
+<h3>Qué puedes hacer</h3>
+<ul>
+<li><b>Preparar tu imagen</b>Recortarla, girarla y acercarla antes de armar el póster.</li>
+<li><b>Elegir el tamaño</b>Por número de hojas, o con alto y ancho exactos en centímetros o pulgadas.</li>
+<li><b>Ajustar las hojas</b>Carta, A4, Legal, Oficio, Tabloide o A3, en vertical u horizontal y con el margen que quieras (hasta 5 cm).</li>
+<li><b>Acomodar la imagen</b>Arrastrarla sobre las hojas o centrarla. Si quitas el bloqueo de proporción, también cambiar su forma y girarla.</li>
+<li><b>Descargar o imprimir</b>Obtener el PDF o imprimir directo, siempre al 100 % para respetar la medida.</li>
+<li><b>Usarla a tu gusto</b>Modo claro u oscuro, y tú decides si el PDF lleva la marca.</li>
+</ul>
+<div class="team">Creada por <strong>Mandarin Creators</strong> en colaboración con <strong>Piñatas Paco</strong>.</div>
+<button class="p start" type="button">Empezar a crear</button>
+</div>
+<div id="app" hidden>
 <p class="tip" id="ht" hidden>Elige una imagen, recórtala y toca “Crear poster”. Después pon la medida y descarga. Imprime al 100%.</p>
 <ol><li id="n1" aria-current="step"><b>1</b>Selecciona</li><li id="n2"><b>2</b>Edita y ajusta</li><li id="n3"><b>3</b>Imprime</li></ol>
 <div id="s1"><section><h2>1. Sube tu imagen</h2>
@@ -250,7 +327,8 @@ header .ib:focus-visible{outline:2px solid var(--header-focus);outline-offset:3p
 <button class="p sec" id="printBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>Imprimir</button>
 <p>Imprime en “Tamaño real” o escala 100%.</p>
 </div>
-<footer>Web creada por <b>@Mandarin</b> en colaboración con <b>@Piñatas Paco</b>
+</div>
+<footer><button type="button" class="link" id="historia">Ver la historia y funciones</button>Web creada por <b>@Mandarin</b> en colaboración con <b>@Piñatas Paco</b>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px">
 <a class="red" href="https://youtube.com/@mandarin_creators?si=NKSYse2flRXX2Hfq" target="_blank" rel="noopener noreferrer">Mandarin Creators en YouTube</a>
 <a class="red" href="https://www.facebook.com/share/19gf1LcYxY/" target="_blank" rel="noopener noreferrer">Piñatas Paco en Facebook</a>
@@ -655,9 +733,10 @@ $('go').onclick=async()=>{
   const d=Math.min(300/2.54,Math.max(img.width/p.W,img.height/p.H));
   let first=true;
   for(let j=0;j<p.rows;j++)for(let i=0;i<p.cols;i++){
-    const q=piece(p,i,j);if(!q)continue;
-    const c=mk(q.w*d,q.h*d);
-    c.getContext('2d').drawImage(img,q.sx,q.sy,q.sw,q.sh,0,0,c.width,c.height);
+    const libre=!$('lock').checked;
+    const q=libre?{x:0,y:0,w:p.uw,h:p.uh}:piece(p,i,j);if(!q)continue;
+    const c=libre?hojaLibre(p,i,j,d):mk(q.w*d,q.h*d);
+    if(!libre)c.getContext('2d').drawImage(img,q.sx,q.sy,q.sw,q.sh,0,0,c.width,c.height);
     if(!first)pdf.addPage([p.pw,p.ph],p.pw>p.ph?'l':'p');first=false;
     pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',p.m+q.x,p.m+q.y,q.w,q.h);
     pdf.setFontSize(7);pdf.setTextColor(0);
@@ -766,7 +845,7 @@ $('dark').onclick=()=>{
   const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
   document.startViewTransition(()=>tema(oscuro)).ready.then(()=>document.documentElement.animate(
     {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},
-    {duration:700,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    {duration:1100,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
 };
 // flechas para subir y bajar
 for(const id of ['h','w','m']){
@@ -793,6 +872,30 @@ for(const id of ['h','w','m']){
 }
 $('m').addEventListener('input',()=>{if(num('m')>5.005){put('m',5);draw()}});
 
+function inicio(v){$('intro').hidden=!v;$('app').hidden=v;document.body.classList.toggle('en-intro',v);scrollTo(0,0)}
+document.querySelectorAll('.start').forEach(b=>b.onclick=()=>inicio(false));
+$('historia').onclick=()=>inicio(true);
+inicio(true);
+// marco libre: el PDF y la impresión usan el mismo dibujo que la vista previa
+function hojaLibre(p,i,j,d){
+  const fb=ensureFreeBox(p),c=mk(p.uw*d,p.uh*d),x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  x.translate((fb.x-i*(p.uw-p.o)+fb.w/2)*d,(fb.y-j*(p.uh-p.o)+fb.h/2)*d);
+  x.rotate(fb.rot*Math.PI/180);
+  x.drawImage(img,-fb.w*d/2,-fb.h*d/2,fb.w*d,fb.h*d);
+  return c;
+}
+// la bienvenida aparece poco a poco al bajar
+if('IntersectionObserver'in window){
+  const ojo=new IntersectionObserver(es=>es.forEach((e,i)=>{
+    if(!e.isIntersecting)return;
+    e.target.style.transitionDelay=i*90+'ms';e.target.classList.add('ve');ojo.unobserve(e.target);
+  }),{threshold:.15});
+  document.querySelectorAll('.hero>*,.story>*,#intro>h3,#intro li,.team,#intro>.start').forEach(el=>{
+    el.classList.add('rv');ojo.observe(el);
+    el.addEventListener('transitionend',ev=>{if(ev.target===el&&ev.propertyName==='transform'){el.classList.remove('rv','ve');el.style.transitionDelay=''}});
+  });
+}
 </script>
 </body>
 </html>
